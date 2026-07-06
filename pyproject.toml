@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gmail-ai-cleaner"
+version = "1.0.0"
+description = "AI-powered Gmail inbox cleaner with smart classification and safe deletion"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.12"
+authors = [
+    {name = "Bhautik"}
+]
+keywords = ["gmail", "email", "cleanup", "ai", "ollama"]
+
+dependencies = [
+    "google-api-python-client>=2.100.0",
+    "google-auth-httplib2>=0.2.0",
+    "google-auth-oauthlib>=1.2.0",
+    "rich>=13.7.0",
+    "python-dotenv>=1.0.0",
+    "ollama>=0.4.0",
+]
+
+[project.scripts]
+gmail-cleaner = "gmail_cleaner.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["gmail_cleaner*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

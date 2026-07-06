@@ -1,0 +1,212 @@
+{
+  "delete_rules": [
+    {
+      "category": "LinkedIn Notifications",
+      "match": {
+        "sender_contains": ["linkedin.com", "linkedin@", "@linkedin"]
+      },
+      "action": "delete",
+      "priority": 1
+    },
+    {
+      "category": "Google Pay / UPI",
+      "match": {
+        "sender_contains": ["googleplay-noreply@google.com", "payments-noreply@google.com"],
+        "subject_contains": ["transaction", "payment", "₹", "paid", "received", "sent via", "google pay"]
+      },
+      "action": "delete",
+      "priority": 1
+    },
+    {
+      "category": "PhonePe",
+      "match": {
+        "sender_contains": ["phonepe.com", "phonepe@", "@phonepe"]
+      },
+      "action": "delete",
+      "priority": 1
+    },
+    {
+      "category": "Paytm",
+      "match": {
+        "sender_contains": ["paytm.com", "paytm@", "@paytm"]
+      },
+      "action": "delete",
+      "priority": 1
+    },
+    {
+      "category": "OTP / Verification",
+      "match": {
+        "subject_regex": "(?i)(\\botp\\b|verification code|one[\\s\\-]?time|verify your|authentication code|login code|security code|\\bpin\\b.*verification)"
+      },
+      "action": "delete",
+      "priority": 2
+    },
+    {
+      "category": "Amazon Delivery",
+      "match": {
+        "sender_contains": ["amazon.in", "amazon.com", "amazonses.com"],
+        "subject_contains": ["delivered", "shipped", "dispatched", "out for delivery", "arriving", "delivery"]
+      },
+      "action": "delete",
+      "priority": 1
+    },
+    {
+      "category": "Flipkart Delivery",
+      "match": {
+        "sender_contains": ["flipkart.com", "@flipkart"],
+        "subject_contains": ["delivered", "shipped", "dispatched", "out for delivery", "arriving"]
+      },
+      "action": "delete",
+      "priority": 1
+    },
+    {
+      "category": "Swiggy",
+      "match": {
+        "sender_contains": ["swiggy.in", "swiggy.com", "@swiggy"]
+      },
+      "action": "delete",
+      "priority": 1
+    },
+    {
+      "category": "Zomato",
+      "match": {
+        "sender_contains": ["zomato.com", "@zomato"]
+      },
+      "action": "delete",
+      "priority": 1
+    },
+    {
+      "category": "Marketing / Promotions",
+      "match": {
+        "label_contains": ["CATEGORY_PROMOTIONS"]
+      },
+      "action": "delete",
+      "priority": 0
+    },
+    {
+      "category": "Social Notifications",
+      "match": {
+        "label_contains": ["CATEGORY_SOCIAL"]
+      },
+      "action": "delete",
+      "priority": 0
+    },
+    {
+      "category": "Newsletters",
+      "match": {
+        "subject_regex": "(?i)(newsletter|weekly digest|daily digest|unsubscribe|weekly roundup|daily summary)"
+      },
+      "action": "delete",
+      "priority": 0
+    },
+    {
+      "category": "Automated Alerts",
+      "match": {
+        "sender_contains": ["noreply@", "no-reply@", "donotreply@", "notifications@", "alerts@", "mailer-daemon@"],
+        "subject_regex": "(?i)(alert|notification|update|reminder)"
+      },
+      "action": "delete",
+      "priority": -1
+    },
+    {
+      "category": "CRED",
+      "match": {
+        "sender_contains": ["cred.club", "@cred"]
+      },
+      "action": "delete",
+      "priority": 1
+    },
+    {
+      "category": "Myntra / Nykaa",
+      "match": {
+        "sender_contains": ["myntra.com", "nykaa.com", "@myntra", "@nykaa"]
+      },
+      "action": "delete",
+      "priority": 1
+    },
+    {
+      "category": "Food Delivery (Others)",
+      "match": {
+        "sender_contains": ["dunzo.com", "blinkit.com", "zepto.co", "instamart", "bigbasket.com"]
+      },
+      "action": "delete",
+      "priority": 1
+    }
+  ],
+  "keep_rules": [
+    {
+      "category": "HR / Jobs",
+      "match": {
+        "subject_regex": "(?i)(interview|offer letter|resume|shortlisted|job application|onboarding|job offer|joining|appointment letter|selection|congratulations.*selected|hr\\s)"
+      },
+      "action": "keep",
+      "priority": 100
+    },
+    {
+      "category": "College / Education",
+      "match": {
+        "sender_regex": "(?i)(\\.edu|\\.ac\\.in|\\.edu\\.in|university|college|institute|school)"
+      },
+      "action": "keep",
+      "priority": 90
+    },
+    {
+      "category": "Documents (PDF/DOC)",
+      "match": {
+        "attachment_types": ["pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "csv"]
+      },
+      "action": "keep",
+      "priority": 80
+    },
+    {
+      "category": "Tax / Finance",
+      "match": {
+        "subject_regex": "(?i)(tax|itr|form\\s?16|form\\s?26|annual statement|capital gains|income tax|pan card|aadhaar)"
+      },
+      "action": "keep",
+      "priority": 95
+    },
+    {
+      "category": "Bank Statements",
+      "match": {
+        "sender_contains": ["hdfcbank.com", "icicibank.com", "sbi.co.in", "axisbank.com", "kotak.com", "yesbank.in", "bobfinancial.com", "canarabank.com", "pnbindia.in", "bankofbaroda.co.in", "indusind.com", "federalbank.co.in", "rbl.bank"],
+        "subject_regex": "(?i)(statement|account summary|balance|passbook)"
+      },
+      "action": "keep",
+      "priority": 85
+    },
+    {
+      "category": "Invoices / Receipts",
+      "match": {
+        "subject_regex": "(?i)(invoice|receipt|bill|payment confirmation|order confirmation|purchase)"
+      },
+      "action": "keep",
+      "priority": 70
+    },
+    {
+      "category": "Important",
+      "match": {
+        "label_contains": ["IMPORTANT", "STARRED"]
+      },
+      "action": "keep",
+      "priority": 100
+    },
+    {
+      "category": "Government",
+      "match": {
+        "sender_regex": "(?i)(\\.gov\\.in|\\.nic\\.in|digilocker|umang|gov\\.in)"
+      },
+      "action": "keep",
+      "priority": 95
+    },
+    {
+      "category": "Insurance",
+      "match": {
+        "sender_contains": ["licindia.in", "policybazaar.com", "maxlifeinsurance.com", "hdfclife.com", "iciciprulife.com"],
+        "subject_regex": "(?i)(policy|premium|insurance|claim|nominee)"
+      },
+      "action": "keep",
+      "priority": 85
+    }
+  ]
+}
